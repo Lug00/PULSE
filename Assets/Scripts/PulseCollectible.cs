@@ -1,44 +1,60 @@
+using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
-
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class PulseCollectible : MonoBehaviour
 {
-    Renderer[] renderers;
+    Renderer[] rends;
 
-    public Color scanColor = Color.cyan;
-    public float revealTime = 5f;
+    XRGrabInteractable grab;
+
+    bool revealed;
 
     void Awake()
     {
-        renderers = GetComponentsInChildren<Renderer>();
+        rends = GetComponentsInChildren<Renderer>();
+
+        grab = GetComponent<XRGrabInteractable>();
+
+        grab.enabled = false;
+
+        foreach (Renderer r in rends)
+            r.enabled = false;
     }
 
     public void Reveal()
     {
-        StopAllCoroutines();
-        StartCoroutine(ScannerEffect());
+        if (revealed)
+            return;
+
+        revealed = true;
+
+        grab.enabled = true;
+
+        StartCoroutine(RevealRoutine());
     }
 
-    System.Collections.IEnumerator ScannerEffect()
+    IEnumerator RevealRoutine()
     {
-        foreach (var r in renderers)
+        foreach (Renderer r in rends)
         {
-            foreach (var mat in r.materials)
+            r.enabled = true;
+
+            foreach (Material mat in r.materials)
             {
                 mat.EnableKeyword("_EMISSION");
 
                 mat.SetColor(
                     "_EmissionColor",
-                    scanColor * 5f);
+                    Color.cyan * 8f);
             }
         }
 
-        yield return new WaitForSeconds(revealTime);
+        yield return new WaitForSeconds(4f);
 
-        foreach (var r in renderers)
+        foreach (Renderer r in rends)
         {
-            foreach (var mat in r.materials)
+            foreach (Material mat in r.materials)
             {
                 mat.SetColor(
                     "_EmissionColor",

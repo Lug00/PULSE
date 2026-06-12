@@ -103,5 +103,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ef7ebfd64623244883ec2ebfc3c99f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScannerWave
-  speed: 15
+  speed: 30
   maxSize: 50

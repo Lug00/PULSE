@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,10 +6,11 @@ public class PulseScanner : MonoBehaviour
 {
     public InputActionReference scanAction;
 
-    public float scanRadius = 20f;
-    public float cooldown = 5f;
-
     public GameObject scannerWavePrefab;
+
+    public float scanRadius = 20f;
+
+    public float cooldown = 3f;
 
     bool canScan = true;
 
@@ -26,15 +28,12 @@ public class PulseScanner : MonoBehaviour
     {
         if (scanAction.action.WasPressedThisFrame())
         {
-            Debug.Log("TRIGGER DETECTADO");
             Scan();
         }
     }
 
-    public void Scan()
+    void Scan()
     {
-        Debug.Log("SCAN ACTIVADO");
-
         if (!canScan)
             return;
 
@@ -43,27 +42,26 @@ public class PulseScanner : MonoBehaviour
             transform.position,
             Quaternion.identity);
 
-        GameObject wave = Instantiate(
-            scannerWavePrefab,
-            transform.position,
-            Quaternion.identity);
-
         Collider[] hits =
-            Physics.OverlapSphere(transform.position, scanRadius);
+            Physics.OverlapSphere(
+                transform.position,
+                scanRadius);
 
         foreach (Collider hit in hits)
         {
             PulseCollectible collectible =
-                hit.GetComponent<PulseCollectible>();
+                hit.GetComponentInParent<PulseCollectible>();
 
             if (collectible != null)
+            {
                 collectible.Reveal();
+            }
         }
 
         StartCoroutine(ScanCooldown());
     }
 
-    System.Collections.IEnumerator ScanCooldown()
+    IEnumerator ScanCooldown()
     {
         canScan = false;
 
