@@ -39,7 +39,7 @@ public class PulseGameManager : MonoBehaviour
 
         if (collectedFragments >= totalFragments)
         {
-            congratsText.SetActive(true);
+            StartCoroutine(ShowCongrats());
         }
     }
 
@@ -47,5 +47,14 @@ public class PulseGameManager : MonoBehaviour
     {
         counterText.text =
             $"Fragments: {collectedFragments} / {totalFragments}";
+    }
+
+    IEnumerator ShowCongrats()
+    {
+        congratsText.SetActive(true);
+
+        yield return new WaitForSeconds(5f);
+
+        congratsText.SetActive(false);
     }
 }
