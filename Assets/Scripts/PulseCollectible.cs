@@ -8,7 +8,10 @@ public class PulseCollectible : MonoBehaviour
 
     XRGrabInteractable grab;
 
+    public AudioClip collectClip;
+
     bool revealed;
+    bool collected;
 
     public bool IsRevealed => revealed;
 
@@ -63,5 +66,19 @@ public class PulseCollectible : MonoBehaviour
                     Color.black);
             }
         }
+    }
+
+    public void Collected()
+    {
+        if (collected || !revealed)
+            return;
+
+        collected = true;
+        PulseGameManager.Instance.CollectFragment();
+
+        if (collectClip != null)
+            AudioSource.PlayClipAtPoint(collectClip, transform.position);
+
+        Destroy(gameObject);
     }
 }

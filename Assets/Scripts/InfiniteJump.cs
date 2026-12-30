@@ -14,6 +14,10 @@ public class InfiniteJump : MonoBehaviour
     private Vector3 velocity;
     public Vector3 Velocity => velocity;
 
+    void OnEnable() => jumpAction.action.Enable();
+    void OnDisable() => jumpAction.action.Disable();
+
+
     void Update()
     {
         if (jumpAction.action.WasPressedThisFrame())
@@ -23,8 +27,9 @@ public class InfiniteJump : MonoBehaviour
 
         // Arrastre suave en el aire, conserva el momentum del anclaje
         Vector3 horizontal = new Vector3(velocity.x, 0f, velocity.z);
+        float drag = controller.isGrounded ? 8f : airDrag;
         horizontal = Vector3.Lerp(horizontal, Vector3.zero,
-            airDrag * Time.deltaTime);
+            1f - Mathf.Exp(-drag * Time.deltaTime));
         velocity.x = horizontal.x;
         velocity.z = horizontal.z;
 
