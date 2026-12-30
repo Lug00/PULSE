@@ -10,6 +10,8 @@ public class PulseCollectible : MonoBehaviour
 
     bool revealed;
 
+    public bool IsRevealed => revealed;
+
     void Awake()
     {
         rends = GetComponentsInChildren<Renderer>();
